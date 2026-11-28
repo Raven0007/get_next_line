@@ -6,36 +6,35 @@
 /*   By: ablaila <ablaila@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:32:13 by ablaila           #+#    #+#             */
-/*   Updated: 2026/11/26 19:27:23 by ablaila          ###   ########.fr       */
+/*   Updated: 2026/11/28 20:00:26 by ablaila          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char		*get_line(t_list *list, size_t len)
+static char	*get_line(t_list *list)
 {
+	size_t	len;
 	char	*line;
-	int		i;
 
-	i = -1;
+	len = lst_len(list);
 	line = malloc(len + 1);
 	if (!line)
-		{
-			lst_clear(&list);
-			return(NULL);
-		}
-	while (++i <= len)
-		line[i] = '\0';
+	{
+		lst_clear(&list);
+		return (NULL);
+	}
+	line[0] = '\0';
 	while (list)
 	{
-		ft_strlcat(line, list->content);	
+		ft_strlcat(line, list->content);
 		list = list->next;
 	}
 	line[len] = '\0';
 	return (line);
 }
 
-static int		check_new(char *str)
+static int	check_new(char *str)
 {
 	while (*str)
 	{
@@ -46,35 +45,37 @@ static int		check_new(char *str)
 	return (0);
 }
 
-static char	*ft_strdup(char *str)
+static t_list	*stash_node(char *str)
 {
-	size_t	pos;
-	size_t	len;
 	size_t	i;
-	char	*dup;
+	t_list	*node;
 
+	node = malloc(sizeof(t_list));
+	if (!node || !str)
+		return (NULL);
+	while (*str != '\n')
+		str++;
+	str++;
 	i = 0;
-    pos = 0;
-    len = 0;
-	if (!str)
-		return(NULL);
-    while (str[pos] != '\n')
-        pos++;
-    while (str[pos + len])
-        len++;
-    dup = malloc(len);
-    while (i < len)
+	while (str[i])
+		i++;
+	node->content = malloc(i + 1);
+	if (!node->content)
+		return (NULL);
+	i = 0;
+	while (str[i])
 	{
-      dup[i] = str[pos + i + 1];
-	  i++;
+		node->content[i] = str[i];
+		i++;
 	}
-    return(dup);
+	node->content[i] = '\0';
+	node->next = NULL;
+	return (node);
 }
-
 
 static int	creat_nodes(t_list **list, int fd)
 {
-	char 	*chunk;
+	char	*chunk;
 	long	bytes;
 
 	while (*list == NULL || !check_new(find_last_node(*list)->content))
@@ -95,14 +96,13 @@ static int	creat_nodes(t_list **list, int fd)
 	return (1);
 }
 
-char		*get_next_line(int fd)
+char	*get_next_line(int fd)
 {
-	static	t_list	*list;
-	size_t	len;
-	char	*line;
-	char	*buff;
-	t_list	*elem;
-	
+	static t_list	*list;
+	t_list			*last_node;
+	t_list			*node;
+	char			*line;
+
 	if (BUFFER_SIZE <= 0 || fd < 0)
 		return (NULL);
 	if (!creat_nodes(&list, fd))
@@ -110,15 +110,16 @@ char		*get_next_line(int fd)
 		lst_clear(&list);
 		return (NULL);
 	}
-	len = lst_len(list);
-	line = get_line(list, len);
-	elem = malloc(sizeof(t_list));
-	if (!elem)
-		return(NULL);
-	buff = ft_strdup(find_last_node(list)->content);
+	line = get_line(list);
+	last_node = find_last_node(list);
+	node = stash_node(last_node->content);
+	if (!node)
+	{
+		free(line);
+		lst_clear(&list);
+		return (NULL);
+	}
 	lst_clear(&list);
-	elem->content = buff;
-	elem->next = NULL;
-	list = elem;
-	return(line);
+	list = node;
+	return (line);
 }
