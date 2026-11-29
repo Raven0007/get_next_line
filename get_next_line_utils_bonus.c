@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_utils_bonus.c                              :+:      :+:    :+:   */
+/*   get_next_line_utils_bonus.c                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ablaila <ablaila@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:32:44 by ablaila           #+#    #+#             */
-/*   Updated: 2026/11/28 20:41:26 by ablaila          ###   ########.fr       */
+/*   Updated: 2026/11/29 13:27:38 by ablaila          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,12 +82,12 @@ void	ft_strlcat(char	*dst, char *src)
 	while (dst[dst_len])
 		dst_len++;
 	i = 0;
-	while (src[i] && src[i] != '\n')
+	while (src[i] && src[i] != ';')
 	{
 		dst[dst_len + i] = src[i];
 		i++;
 	}
-	if (src[i] == '\n')
-		dst[dst_len + i++] = '\n';
+	if (src[i] == ';')
+		dst[dst_len + i++] = ';';
 	dst[dst_len + i] = '\0';
 }

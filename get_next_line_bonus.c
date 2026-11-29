@@ -6,7 +6,7 @@
 /*   By: ablaila <ablaila@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:32:13 by ablaila           #+#    #+#             */
-/*   Updated: 2026/11/29 13:11:29 by ablaila          ###   ########.fr       */
+/*   Updated: 2026/11/29 13:25:28 by ablaila          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static int	check_new(char *str)
 {
 	while (*str)
 	{
-		if (*str == '\n')
+		if (*str == ';')
 			return (1);
 		str++;
 	}
@@ -53,7 +53,7 @@ static t_list	*stash_node(char *str)
 	node = malloc(sizeof(t_list));
 	if (!node || !str)
 		return (NULL);
-	while (*str != '\n')
+	while (*str != ';')
 		str++;
 	str++;
 	i = 0;
