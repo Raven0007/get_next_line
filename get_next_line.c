@@ -6,7 +6,7 @@
 /*   By: ablaila <ablaila@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:32:13 by ablaila           #+#    #+#             */
-/*   Updated: 2026/11/29 13:02:16 by ablaila          ###   ########.fr       */
+/*   Updated: 2026/11/29 20:20:42 by ablaila          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,11 @@ static char	*get_line(t_list *list)
 	char	*line;
 
 	len = lst_len(list);
+	if (len == 0)
+		return (NULL);
 	line = malloc(len + 1);
 	if (!line)
-	{
-		lst_clear(&list);
 		return (NULL);
-	}
 	line[0] = '\0';
 	while (list)
 	{
@@ -50,15 +49,16 @@ static t_list	*stash_node(char *str)
 	size_t	i;
 	t_list	*node;
 
-	node = malloc(sizeof(t_list));
-	if (!node || !str)
-		return (NULL);
 	while (*str != '\n')
 		str++;
-	str++;
+	if (*(++str) == '\0')
+		return (NULL);
 	i = 0;
 	while (str[i])
 		i++;
+	node = malloc(sizeof(t_list));
+	if (!node)
+		return (NULL);
 	node->content = malloc(i + 1);
 	if (!node->content)
 		return (NULL);
@@ -87,11 +87,14 @@ static int	creat_nodes(t_list **list, int fd)
 		if (bytes <= 0)
 		{
 			free(chunk);
-			return (0);
+			return (bytes == 0);
 		}
 		chunk[bytes] = '\0';
 		if (!add_node(list, chunk))
+		{
+			free(chunk);
 			return (0);
+		}
 	}
 	return (1);
 }
@@ -112,13 +115,9 @@ char	*get_next_line(int fd)
 	}
 	line = get_line(list);
 	last_node = find_last_node(list);
-	node = stash_node(last_node->content);
-	if (!node)
-	{
-		free(line);
-		lst_clear(&list);
-		return (NULL);
-	}
+	node = NULL;
+	if (list && check_new(last_node->content))
+		node = stash_node(last_node->content);
 	lst_clear(&list);
 	list = node;
 	return (line);

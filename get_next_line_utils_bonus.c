@@ -6,7 +6,7 @@
 /*   By: ablaila <ablaila@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:32:44 by ablaila           #+#    #+#             */
-/*   Updated: 2026/11/29 13:27:38 by ablaila          ###   ########.fr       */
+/*   Updated: 2026/11/29 21:56:09 by ablaila          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,6 @@ size_t	lst_len(t_list *list)
 	char	*str;
 	size_t	len;
 
-	if (!list->content)
-		return (0);
 	len = 0;
 	while (list)
 	{
@@ -82,12 +80,12 @@ void	ft_strlcat(char	*dst, char *src)
 	while (dst[dst_len])
 		dst_len++;
 	i = 0;
-	while (src[i] && src[i] != ';')
+	while (src[i] && src[i] != '\n')
 	{
 		dst[dst_len + i] = src[i];
 		i++;
 	}
-	if (src[i] == ';')
-		dst[dst_len + i++] = ';';
+	if (src[i] == '\n')
+		dst[dst_len + i++] = '\n';
 	dst[dst_len + i] = '\0';
 }

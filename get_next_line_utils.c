@@ -6,7 +6,7 @@
 /*   By: ablaila <ablaila@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:32:44 by ablaila           #+#    #+#             */
-/*   Updated: 2026/11/29 13:02:03 by ablaila          ###   ########.fr       */
+/*   Updated: 2026/11/29 19:50:34 by ablaila          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,6 @@ size_t	lst_len(t_list *list)
 	char	*str;
 	size_t	len;
 
-	if (!list->content)
-		return (0);
 	len = 0;
 	while (list)
 	{
